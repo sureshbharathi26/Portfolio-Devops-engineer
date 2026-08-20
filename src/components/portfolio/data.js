@@ -5,8 +5,8 @@ export const PROFILE = {
   location: "Madurai, Tamil Nadu, India",
   phone: "+91 7550378890",
   email: "sureshbharathi2k05@gmail.com",
-  linkedin: "https://linkedin.com/in/your-profile",
-  github: "https://github.com/your-username",
+  linkedin: "https://linkedin.com/in/sureshbharathi",
+  github: "https://github.com/sureshbharathi26",
   portfolio: "https://your-portfolio.com",
   summary:
     "Aspiring DevOps Engineer skilled in AWS, Azure, Docker, Jenkins, Terraform, Linux, and cloud automation through internships and academic projects. Interested in CI/CD, Infrastructure as Code, Monitoring, and Site Reliability Engineering.",

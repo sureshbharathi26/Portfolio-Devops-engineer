@@ -32,6 +32,8 @@ import {
   PROJECTS,
   SKILL_GROUPS,
 } from "./data";
+import profilephoto from "../public/linux_profile_photo.png";
+
 
 const ICONS = {
   Cloud,
@@ -48,29 +50,44 @@ const ICONS = {
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pb-24 pt-32 sm:pt-40">
-      <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
-      <div className="relative mx-auto max-w-6xl px-5">
+  <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
+
+  <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
+
+  <div className="relative mx-auto max-w-6xl px-5">
+    <div className="grid items-center gap-12 lg:grid-cols-[1fr_420px]">
+
+      {/* LEFT — Hero Content */}
+      <div>
         <Reveal>
           <p className="mono-label">$ whoami</p>
         </Reveal>
+
         <Reveal delay={80}>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">{PROFILE.name}</h1>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
+            {PROFILE.name}
+          </h1>
         </Reveal>
+
         <Reveal delay={160}>
-          <p className="mt-3 font-mono text-lg text-primary sm:text-xl">{PROFILE.title}</p>
+          <p className="mt-3 font-mono text-lg text-primary sm:text-xl">
+            {PROFILE.title}
+          </p>
         </Reveal>
+
         <Reveal delay={220}>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {PROFILE.tagline}
           </p>
         </Reveal>
+
         <Reveal delay={280}>
           <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
             <MapPin size={15} className="text-primary" />
             {PROFILE.location}
           </p>
         </Reveal>
+
         <Reveal delay={340}>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
@@ -78,34 +95,79 @@ export function Hero() {
               download
               className="glow-ring inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
             >
-              <Download size={16} /> Download Resume
+              <Download size={16} />
+              Download Resume
             </a>
+
             <a
               href="#contact"
               className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-medium transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary"
             >
-              Contact Me <ArrowRight size={16} />
+              Contact Me
+              <ArrowRight size={16} />
             </a>
           </div>
         </Reveal>
+
         <Reveal delay={400}>
           <div className="mt-8 flex items-center gap-2">
             <IconLink href={PROFILE.linkedin} label="LinkedIn">
               <Linkedin size={17} />
             </IconLink>
+
             <IconLink href={PROFILE.github} label="GitHub">
               <Github size={17} />
             </IconLink>
+
             <IconLink href={`mailto:${PROFILE.email}`} label="Email">
               <Mail size={17} />
             </IconLink>
+
             <IconLink href={PROFILE.portfolio} label="Portfolio">
               <Globe size={17} />
             </IconLink>
           </div>
         </Reveal>
       </div>
-    </section>
+
+      {/* RIGHT — Profile Image */}
+<Reveal delay={200}>
+  <div className="relative mx-auto w-full max-w-[540px]">
+
+    {/* Cyan glow behind image */}
+    <div
+      className="pointer-events-none absolute -inset-6 rounded-3xl bg-primary/20 blur-3xl"
+      aria-hidden="true"
+    />
+
+    {/* Image container */}
+    <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-background/40 shadow-2xl">
+
+      <img
+        src={profilephoto}
+        alt="Suresh Bharathi - DevOps Engineer"
+        className="h-[430px] w-full object-cover object-center"
+      />
+
+      {/* Bottom gradient */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background/80 to-transparent"
+        aria-hidden="true"
+      />
+    </div>
+
+    {/* DevOps badge */}
+    <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-lg border border-primary/20 bg-background/80 px-3 py-2 font-mono text-xs text-primary backdrop-blur-md">
+      <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
+      DevOps Engineer
+    </div>
+
+  </div>
+</Reveal>
+
+    </div>
+  </div>
+</section>
   );
 }
 
